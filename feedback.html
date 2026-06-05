@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ver Resultados</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1> Mis Resultados</h1>
+        <div class="form-group" style="max-width:300px; margin:auto;">
+            <input type="number" id="searchDni" placeholder="Ingresa tu DNI">
+            <button class="btn btn-primary" style="width:100%; margin-top:10px;" onclick="search()">Buscar</button>
+        </div>
+        <div id="results"></div>
+    </div>
+    <script>
+        async function search() {
+            const dni = document.getElementById('searchDni').value;
+            const GAS_URL = "https://script.google.com/macros/s/AKfycbwsTntMa-p92ydffaJUoBPvnaQhCnrQCiAebDVrDPys2r72rIcNCIHf2pDBxgStEKqEUg/exec"; // <--- CAMBIAR ESTO
+            const res = await fetch(`${GAS_URL}?dni=${dni}`);
+            const data = await res.json();
+            
+            const container = document.getElementById('results');
+            if(!data.found) {
+                container.innerHTML = '<p style="text-align:center; color:red;">No se encontraron resultados.</p>';
+                return;
+            }
+
+            let html = `<div style="text-align:center; margin-bottom:2rem;">
+                <h2>Nota Final: ${data.score} / 10</h2>
+                <p>${data.student.nombre}</p>
+            </div>`;
+
+            data.details.forEach((d, i) => {
+                const isCorrect = d.score >= d.max; // Asumimos que si score=max es correcta (simplificado para visual)
+                // En preguntas múltiples parciales, se muestra el score exacto
+                const statusClass = d.score === d.max ? 'correct' : 'incorrect';
+                
+                html += `<div class="feedback-card ${statusClass}">
+                    <h4>Pregunta ${i+1} <span class="tag ${statusClass === 'correct' ? 'tag-correct' : 'tag-incorrect'}">
+                        ${d.score} / ${d.max} pts
+                    </span></h4>
+                    <p>${d.question}</p>
+                    <p><strong>Tu respuesta:</strong> ${d.studentAnswer.join(', ') || 'Sin responder'}</p>
+                    ${d.score < d.max ? `<p style="color:var(--success);"><strong>Respuesta correcta:</strong> ${d.correctAnswer.join(', ')}</p>` : ''}
+                </div>`;
+            });
+            container.innerHTML = html;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Acceso al Examen</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container" style="max-width: 500px; text-align: center;">
+        <h1>🎓 Acceso al Examen</h1>
+        <p class="subtitle">Ingresa tus datos para comenzar</p>
+        <form id="loginForm">
+            <div class="form-group">
+                <input type="text" id="nombre" placeholder="Nombre y Apellido" required>
+            </div>
+            <div class="form-group">
+                <input type="number" id="dni" placeholder="DNI (sin puntos)" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Ingresar</button>
+        </form>
+    </div>
+    <script src="main.js"></script>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nombre = document.getElementById('nombre').value;
+            const dni = document.getElementById('dni').value;
+            if(nombre && dni) {
+                localStorage.setItem('student', JSON.stringify({ nombre, dni }));
+                window.location.href = 'quiz.html';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Examen en Curso</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body oncontextmenu="return false" ondragstart="return false" onselectstart="return false">
+    <div class="container">
+        <div class="quiz-header">
+            <div id="studentDisplay">Alumno</div>
+            <div class="timer" id="timer">️ 00:00</div>
+            <div id="qCounter">1 / 10</div>
+        </div>
+        
+        <div id="quizArea"></div>
+
+        <div style="display: flex; justify-content: space-between; margin-top: 2rem;">
+            <button class="btn" onclick="prevQ()">← Anterior</button>
+            <button class="btn btn-primary" onclick="nextQ()" id="btnNext">Siguiente →</button>
+            <button class="btn btn-success" onclick="submitExam()" id="btnSubmit" style="display:none;">Finalizar Examen ✅</button>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+    <script src="quiz.js"></script>
+</body>
+</html>

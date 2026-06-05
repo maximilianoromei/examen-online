@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary: #2563eb;
+    --success: #10b981;
+    --danger: #ef4444;
+    --gray-100: #f8fafc;
+    --gray-200: #e2e8f0;
+    --gray-800: #1e293b;
+    --radius: 12px;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f1f5f9;
+    color: var(--gray-800);
+    margin: 0;
+    padding: 2rem;
+    user-select: none; /* Bloqueo visual de selección */
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: white;
+    padding: 2.5rem;
+    border-radius: var(--radius);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+h1 { color: var(--gray-800); font-weight: 800; text-align: center; margin-bottom: 0.5rem; }
+.subtitle { text-align: center; color: #64748b; margin-bottom: 2rem; }
+
+.form-group { margin-bottom: 1.5rem; }
+label { display: block; font-weight: 600; margin-bottom: 0.5rem; }
+input, select, textarea {
+    width: 100%; padding: 0.8rem; border: 2px solid var(--gray-200);
+    border-radius: 8px; font-size: 1rem; transition: 0.2s;
+}
+input:focus { border-color: var(--primary); outline: none; }
+
+.btn {
+    display: inline-block; padding: 0.8rem 1.5rem; border: none; border-radius: 8px;
+    font-weight: 600; cursor: pointer; font-size: 1rem; transition: 0.2s;
+}
+.btn-primary { background: var(--primary); color: white; }
+.btn-success { background: var(--success); color: white; }
+.btn-danger { background: var(--danger); color: white; width: 100%; }
+
+/* Header del Examen */
+.quiz-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid var(--gray-200);
+}
+.timer { font-size: 1.5rem; font-weight: 800; font-family: monospace; color: var(--primary); }
+
+/* Opciones de respuesta */
+.option-card {
+    padding: 1rem; margin: 0.5rem 0; border: 2px solid var(--gray-200);
+    border-radius: 8px; cursor: pointer; transition: 0.2s; display: flex; align-items: center; gap: 10px;
+}
+.option-card:hover { border-color: var(--primary); background: #eff6ff; }
+.option-card.selected { border-color: var(--primary); background: #eff6ff; font-weight: 600; }
+
+/* Feedback */
+.feedback-card {
+    border-left: 4px solid var(--gray-200); padding: 1.5rem; margin-bottom: 1rem; background: var(--gray-100);
+}
+.feedback-card.correct { border-left-color: var(--success); background: #f0fdf4; }
+.feedback-card.incorrect { border-left-color: var(--danger); background: #fef2f2; }
+.tag { display: inline-block; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.8rem; font-weight: bold; }
+.tag-correct { background: #dcfce7; color: #166534; }
+.tag-incorrect { background: #fee2e2; color: #991b1b; }
+
+/* Tabs Admin */
+.tabs { display: flex; gap: 1rem; border-bottom: 2px solid var(--gray-200); margin-bottom: 2rem; }
+.tab-btn { padding: 1rem; cursor: pointer; font-weight: 600; color: #64748b; background: none; border: none; }
+.tab-btn.active { color: var(--primary); border-bottom: 3px solid var(--primary); }
+.tab-content { display: none; }
+.tab-content.active { display: block; }

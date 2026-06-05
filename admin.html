@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel Profesor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>👨‍🏫 Panel de Control</h1>
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('bank')">📚 Banco Preguntas</button>
+            <button class="tab-btn" onclick="switchTab('config')">⚙️ Configurar Examen</button>
+        </div>
+
+        <!-- TAB BANCO -->
+        <div id="tab-bank" class="tab-content active">
+            <h3>Agregar Pregunta</h3>
+            <div class="form-group">
+                <textarea id="qText" rows="3" placeholder="Enunciado de la pregunta"></textarea>
+            </div>
+            <div class="form-group">
+                <select id="qType">
+                    <option value="single">Opción Única</option>
+                    <option value="multiple">Opción Múltiple</option>
+                </select>
+            </div>
+            <div id="optsList">
+                <input type="text" class="opt-input" placeholder="Opción 1">
+                <input type="text" class="opt-input" placeholder="Opción 2">
+                <input type="text" class="opt-input" placeholder="Opción 3">
+            </div>
+            <button class="btn btn-primary" onclick="addOption()">+ Agregar Opción</button>
+            <div class="form-group" style="margin-top:1rem;">
+                <label>Marcar Correctas:</label>
+                <div id="correctCheckboxes"></div>
+            </div>
+            <div class="form-group">
+                <label>Puntaje</label>
+                <input type="number" id="qPoints" value="1" style="width: 100px;">
+            </div>
+            <button class="btn btn-success" onclick="saveQuestion()"> Guardar en Banco</button>
+            
+            <hr>
+            <h4>Preguntas en Banco: <span id="bankCount">0</span></h4>
+            <div id="bankPreview"></div>
+        </div>
+
+        <!-- TAB CONFIG -->
+        <div id="tab-config" class="tab-content">
+            <h3>Generar Examen Aleatorio</h3>
+            <div class="form-group">
+                <label>Cantidad Opción Única</label>
+                <input type="number" id="qtySingle" value="5">
+            </div>
+            <div class="form-group">
+                <label>Cantidad Opción Múltiple</label>
+                <input type="number" id="qtyMulti" value="5">
+            </div>
+            <div class="form-group">
+                <label>Tiempo Total (minutos)</label>
+                <input type="number" id="timeTotal" value="45">
+            </div>
+            <button class="btn btn-primary" style="width:100%" onclick="publishExam()">🚀 PUBLICAR EXAMEN</button>
+        </div>
+    </div>
+    <script src="main.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
